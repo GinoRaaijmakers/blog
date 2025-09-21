@@ -1,0 +1,20 @@
+{% extends "blog/base.html" %}
+
+{% block title %}All Topics - Example Blog{% endblock title %}
+
+{% block content %}
+<h2>All Topics</h2>
+
+{% if topics %}
+<ul>
+    {% for topic in topics %}
+    <li>
+        <a href="{% url 'blog:topic' topic.id %}">{{ topic.title }}</a>
+        <small>{{ topic.date_added|date:"SHORT_DATE_FORMAT" }} by {{ topic.owner.username }}</small>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>No topics available.</p>
+{% endif %}
+{% endblock content %}
